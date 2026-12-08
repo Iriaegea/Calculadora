@@ -106,3 +106,30 @@ class MiBoton extends StatelessWidget {
   }
 }
 
+
+
+/*
+La función que recibe cada pulsación puede ser la misma para todas las teclas. Teclado le pasa a esa función el texto pulsado, y la calculadora decide qué significa:
+MiBoton(
+  tecla: tecla,
+  accion: () => alPulsar(tecla),
+)
+Conecta alPulsar en Calculadora:
+Teclado(alPulsar: gestionarTecla)
+Y crea gestionarTecla en el estado de Calculadora. Ahí decides qué hacer:
+void gestionarTecla(String tecla) {
+  setState(() {
+    if (tecla == 'AC') {
+      modelo.limpiar();
+    } else if (tecla == '=') {
+      modelo.calcular();
+    } else if (['+', '-', '×', '÷'].contains(tecla)) {
+      modelo.seleccionarOperacion(tecla);
+    } else {
+      modelo.agregarDigito(tecla);
+    }
+  });
+}
+modelo representa la clase donde guardarás los datos y la lógica de la cuenta. La guía pide separar esa lógica de los widgets; Calculadora recibe la pulsación, llama al método adecuado del modelo y usa setState para actualizar el visor. /Users/iriaegea/Downloads/Calculadora.pdf
+ */
+
