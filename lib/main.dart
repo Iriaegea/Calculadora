@@ -1,5 +1,6 @@
+import 'package:calculadora/tipoTecla.dart';
 import 'package:material_ui/material_ui.dart';
-
+import 'Tecla.dart';
 
 void main(List<String> args) {
   runApp(MiAplicacion());
@@ -39,9 +40,10 @@ class Calculadora extends StatelessWidget {
               ),
             ),
             SizedBox( height: 30,),
-            Teclado(
-
-            ),
+            SizedBox(
+              height: 300,
+              width: 300,
+              child: Teclado()),
 
           ],
         ),
@@ -83,9 +85,19 @@ class Teclado extends StatelessWidget {
         crossAxisCount: 4
       ), 
       itemBuilder: (context, indice) {
-        String tecla = contenidoTeclas[indice]; 
+        Enum tipo;
+        String? contenido = contenidoTeclas[indice];
+
+        if(int.tryParse(contenido) != null){
+          tipo = TipoTecla.numero;
+        }else if(contenido != "C" && contenido != "="){
+          tipo = TipoTecla.operacion;
+        } else {
+          tipo = TipoTecla.finalizar;
+        }
+        Tecla tecla = Tecla(contenido: contenido, tipo: tipo );
        
-        return MiBoton(tecla: tecla, accion: );
+        return MiBoton(tecla: tecla, accion: () => print("hola"));
         
        
       }
@@ -96,13 +108,15 @@ class Teclado extends StatelessWidget {
 
 
 class MiBoton extends StatelessWidget {
-  final String tecla;
+  final Tecla tecla;
   final void Function() accion;
   const new({super.key, required this.tecla, required this.accion});
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(onPressed: accion, child: Text(tecla,));
+    return Padding(
+      padding: EdgeInsets.all(5),
+      child: ElevatedButton(onPressed: accion, child: Text(tecla.contenido)));
   }
 }
 
