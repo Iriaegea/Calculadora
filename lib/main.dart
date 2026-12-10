@@ -28,22 +28,10 @@ class Calculadora extends StatelessWidget {
       body: Center(
         child: Column(
           children: [
-            SizedBox(height: 100,),
-            Container(
-              color: Colors.black,
-              width: 400,
-              height: 100,
-              child: Row(
-                children: [
-                  Expanded(child: Visor()),
-                ],
-              ),
-            ),
-            SizedBox( height: 30,),
-            SizedBox(
-              height: 300,
-              width: 300,
-              child: Teclado()),
+            
+            Visor(),
+           
+           Teclado(),
 
           ],
         ),
@@ -51,6 +39,8 @@ class Calculadora extends StatelessWidget {
     );
   }
 }
+
+
 
 class Visor extends StatefulWidget {
   
@@ -66,9 +56,20 @@ class _VisorState extends State<Visor> {
   
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.all(8),
-      child: Text("$_valor", style: TextStyle(color: Colors.white, fontSize: 40), textAlign: TextAlign.right,));
+    return Container(
+              color: Colors.black,
+              width: 400,
+              height: 100,
+              child: Row(
+                children: [
+                  Expanded(child:Padding(
+                padding: EdgeInsets.all(8),
+                child: Text("$_valor", style: TextStyle(color: Colors.white, fontSize: 40), textAlign: TextAlign.right,))),
+                ],
+              ),
+            ); 
+    
+    
   }
 }
 
@@ -79,30 +80,32 @@ class Teclado extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final contenidoTeclas = ['7', '8', '9', 'x', '4', '5', '6', '%', '1', '2', '3', '+', 'C', '0', '=', '-'];
-    return GridView.builder(
-      itemCount: contenidoTeclas.length,
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 4
-      ), 
-      itemBuilder: (context, indice) {
-        Enum tipo;
-        String? contenido = contenidoTeclas[indice];
-
-        if(int.tryParse(contenido) != null){
-          tipo = TipoTecla.numero;
-        }else if(contenido != "C" && contenido != "="){
-          tipo = TipoTecla.operacion;
-        } else {
-          tipo = TipoTecla.finalizar;
-        }
-        Tecla tecla = Tecla(contenido: contenido, tipo: tipo );
-       
-        return MiBoton(tecla: tecla, accion: () => print("hola"));
-        
-       
-      }
+    return Flexible(
+      child: GridView.builder(
+        itemCount: contenidoTeclas.length,
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 4
+        ), 
+        itemBuilder: (context, indice) {
+          Enum tipo;
+          String? contenido = contenidoTeclas[indice];
       
-      );
+          if(int.tryParse(contenido) != null){
+            tipo = TipoTecla.numero;
+          }else if(contenido != "C" && contenido != "="){
+            tipo = TipoTecla.operacion;
+          } else {
+            tipo = TipoTecla.finalizar;
+          }
+          Tecla tecla = Tecla(contenido: contenido, tipo: tipo );
+         
+          return MiBoton(tecla: tecla, accion: () => print("hola"));
+          
+         
+        }
+        
+        ),
+    );
   }
 }
 
